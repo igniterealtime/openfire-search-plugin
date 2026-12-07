@@ -9,6 +9,7 @@
     <version>${project.version}</version>
     <date>2025-09-25</date>
     <minServerVersion>5.0.0</minServerVersion>
+    <csrfProtectionEnabled>true</csrfProtectionEnabled>
 
     <adminconsole>
         <tab id="tab-server">

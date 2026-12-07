@@ -12,7 +12,7 @@
 <%@ taglib uri="admin" prefix="admin" %>
 
 <%  // Get parameters
-    boolean save = request.getParameter("save") != null;
+    boolean save = "POST".equals(request.getMethod()) && request.getParameter("save") != null;
     boolean success = request.getParameter("success") != null;
     String searchName = ParamUtils.getParameter(request, "searchname");
     boolean searchEnabled = ParamUtils.getBooleanParameter(request, "searchEnabled");
@@ -22,19 +22,6 @@
 
     // Handle a save
     Map<String,String> errors = new HashMap<>();
-
-    Cookie csrfCookie = CookieUtils.getCookie(request, "csrf");
-    String csrfParam = ParamUtils.getParameter(request, "csrf");
-
-    if (save) {
-        if (csrfCookie == null || csrfParam == null || !csrfCookie.getValue().equals(csrfParam)) {
-            save = false;
-            errors.put("csrf", "CSRF Failure!");
-        }
-    }
-    csrfParam = StringUtils.randomString(15);
-    CookieUtils.setCookie(request, response, "csrf", csrfParam, -1);
-    pageContext.setAttribute("csrf", csrfParam);
 
     if (save) {
         if (searchName == null || searchName.indexOf('.') >= 0 || searchName.trim().length() < 1) {
