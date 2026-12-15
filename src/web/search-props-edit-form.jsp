@@ -74,6 +74,8 @@
     </head>
     <body>
 
+    <admin:FlashMessage/>
+
     <p>
         <fmt:message key="search.props.edit.form.directions" />
     </p>
