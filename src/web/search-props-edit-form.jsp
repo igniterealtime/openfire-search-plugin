@@ -71,6 +71,7 @@
     <head>
         <title><fmt:message key="search.props.edit.form.title" /></title>
         <meta name="pageID" content="search-props-edit-form"/>
+        <script src="scripts/csrf-token-pickup.js"></script>
     </head>
     <body>
 
