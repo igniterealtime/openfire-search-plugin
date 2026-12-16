@@ -7,7 +7,7 @@
     <author>${project.developers[0].name}</author>
     <licenseType>apache</licenseType>
     <version>${project.version}</version>
-    <date>2025-09-25</date>
+    <date>2026-12-16</date>
     <minServerVersion>5.0.0</minServerVersion>
     <csrfProtectionEnabled>true</csrfProtectionEnabled>
 
